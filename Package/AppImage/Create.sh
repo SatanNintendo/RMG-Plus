@@ -15,8 +15,19 @@ SHARUN_URL="https://github.com/VHSgunzo/sharun/releases/latest/download/sharun-$
 
 export ARCH="$arch"
 export APPIMAGE_EXTRACT_AND_RUN=1
-export VERSION="$(git describe --tags --always)"
-export OUTPUT="$bin_dir/../RMG-Portable-Linux64-$VERSION.AppImage"
+
+# Use the same version selected for the application build. When run outside
+# GitHub Actions, fall back to the repository VERSION file.
+version_tag="${APP_VERSION_TAG:-}"
+if [[ -z "$version_tag" ]]; then
+    version_tag="$(tr -d '\r\n' < "$toplvl_dir/VERSION")"
+fi
+if [[ -z "$version_tag" ]]; then
+    version_tag="$(git -C "$toplvl_dir" describe --tags --always)"
+fi
+version="${version_tag#v}"
+export VERSION="$version"
+export OUTPUT="$bin_dir/../RMG-Plus-Portable-Linux64-v$version.AppImage"
 export LD_LIBRARY_PATH="$toplvl_dir/Build/AppImage/Source/RMG-Core" # hack
 export SHARUN="$script_dir/sharun"
 
