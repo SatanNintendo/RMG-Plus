@@ -1684,7 +1684,7 @@ li.checked::marker { content: "\2612"; }
         </message>
         <message>
             <source>Start Recent ROM</source>
-            <translation>Запустить недавний ROM</translation>
+            <translation>Недавние ROM-ы</translation>
         </message>
         <message>
             <source>View</source>
@@ -3310,7 +3310,7 @@ li.checked::marker { content: "\2612"; }
         </message>
         <message>
             <source>No recent ROMs</source>
-            <translation>Нет недавних ROM</translation>
+            <translation>Нет недавних ROM-ов</translation>
         </message>
         <message>
             <source>Open 64DD Disk</source>
