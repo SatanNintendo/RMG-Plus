@@ -53,7 +53,7 @@ typedef BOOL (WINAPI* ptr_MiniDumpWriteDump)(HANDLE, DWORD, HANDLE, MINIDUMP_TYP
                                              PMINIDUMP_CALLBACK_INFORMATION);
 static void show_error(const char* error)
 {
-    MessageBoxA(nullptr, error, "RMG Crash Handler", MB_OK | MB_ICONERROR);
+    MessageBoxA(nullptr, error, "RMG Plus Crash Handler", MB_OK | MB_ICONERROR);
 }
 
 static LONG WINAPI exception_handler(_EXCEPTION_POINTERS* ExceptionInfo)
@@ -192,7 +192,7 @@ int main(int argc, char **argv)
     }
 #endif
 
-    QCoreApplication::setApplicationName("Rosalie's Mupen GUI");
+    QCoreApplication::setApplicationName("RMG Plus");
     QCoreApplication::setApplicationVersion(QString::fromStdString(CoreGetVersion()));
 
     // setup commandline parser
@@ -214,7 +214,7 @@ int main(int argc, char **argv)
     QCommandLineOption debugMessagesOption({"d", "debug-messages"}, "Prints debug callback messages to stdout");
     QCommandLineOption fullscreenOption({"f", "fullscreen"}, "Launches ROM in fullscreen mode");
     QCommandLineOption noGuiOption({"n", "nogui"}, "Hides GUI elements (menubar, toolbar, statusbar)");
-    QCommandLineOption quitAfterEmulationOption({"q", "quit-after-emulation"}, "Quits RMG when emulation has finished");
+    QCommandLineOption quitAfterEmulationOption({"q", "quit-after-emulation"}, "Quits RMG Plus when emulation has finished");
     QCommandLineOption loadStateSlot("load-state-slot", "Loads save state slot when launching the ROM", "Slot Number");
     QCommandLineOption diskOption("disk", "64DD Disk to open ROM in combination with", "64DD Disk");
 

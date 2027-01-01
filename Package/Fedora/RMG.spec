@@ -1,7 +1,7 @@
 Name:    RMG       
-Version: 0.9.1.2
+Version: 0.9.2
 Release: %autorelease
-Summary: Rosalie's Mupen GUI 
+Summary: RMG Plus 
 
 License: GPL-3.0-only       
 URL:     https://github.com/SatanNintendo/RMG
@@ -46,7 +46,7 @@ Requires: qt6-qtwebsockets
 Requires: libatomic
 
 %description
-Rosalie's Mupen GUI is a free and open-source mupen64plus front-end written in C++
+RMG Plus is a free and open-source mupen64plus front-end written in C++
 
 %prep
 %autosetup

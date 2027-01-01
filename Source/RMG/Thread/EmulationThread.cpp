@@ -90,7 +90,7 @@ void EmulationThread::inhibitScreensaver(void)
         return;
     }
 
-    QDBusReply<uint32_t> dbusReply = this->dbusInterface->call("Inhibit", "RMG", "game");
+    QDBusReply<uint32_t> dbusReply = this->dbusInterface->call("Inhibit", "RMG Plus", "game");
     if (dbusReply.isValid())
     {
         this->dbusCookieId = dbusReply.value();

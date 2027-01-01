@@ -1,20 +1,12 @@
-# Rosalie's Mupen GUI
+# RMG Plus
 
-Rosalie's Mupen GUI is a free and open-source mupen64plus front-end written in C++.
+RMG Plus is a free and open-source mupen64plus front-end written in C++, a fork of [Rosalie's Mupen GUI](https://github.com/Rosalie241/RMG).
 
 It offers a simple-to-use user interface.
 
 ## Download
 
-#### Windows
-You can download Rosalie's Mupen GUI on [Github Releases](https://github.com/Rosalie241/RMG/releases)
-
-#### Linux
-You can download Rosalie's Mupen GUI on 
-* [Github Releases (AppImage)](https://github.com/Rosalie241/RMG/releases)
-* [Flathub (Flatpak)](https://flathub.org/apps/details/com.github.Rosalie241.RMG)
-* [Arch User Repository](https://aur.archlinux.org/packages/rmg)
-* [Fedora COPR](https://copr.fedorainfracloud.org/coprs/rosalie/RMG/)
+You can download RMG Plus on [Github Releases](https://github.com/SatanNintendo/RMG-Plus/releases)
 
 ## Netplay
 
@@ -38,8 +30,8 @@ If you want to add multiple servers instead:
 }
 ```
 4) Store the JSON file or upload it somewhere
-5) Enter the JSON file path or URL in the "Server list URL" text box in the RMG settings dialog
-6) The specified servers in the JSON file should appear in the RMG GUI
+5) Enter the JSON file path or URL in the "Server list URL" text box in the RMG Plus settings dialog
+6) The specified servers in the JSON file should appear in the RMG Plus GUI
 
 
 ### Tunneling Software
@@ -48,15 +40,15 @@ If you want to add multiple servers instead:
 2) Download [Radmin VPN](https://www.radmin-vpn.com/)
 3) Run and create or join a network in Radmin VPN
 4) The host should run [rmg-netplay-server](https://github.com/Rosalie241/rmg-netplay-server)
-5) The server should show up as `local-server` within the RMG GUI
+5) The server should show up as `local-server` within the RMG Plus GUI
 
 ## Support
 
-You can ask for help or report issues on [Github](https://github.com/Rosalie241/RMG/issues/new)
+You can ask for help or report issues on [Github](https://github.com/SatanNintendo/RMG-Plus/issues/new)
 
 ## License
 
-Rosalie's Mupen GUI is licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.en.html).
+RMG Plus is licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.en.html).
 
 ## Showcase
 
@@ -107,7 +99,7 @@ cmake --install "$build_dir" --prefix="/usr"
 #### Windows
 * Download & Install [MSYS2](https://www.msys2.org/) (UCRT64)
 ```bash
-pacman -S --needed make mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-libusb mingw-w64-ucrt-x86_64-hidapi mingw-w64-ucrt-x86_64-freetype mingw-w64-ucrt-x86_64-libpng mingw-w64-ucrt-x86_64-qt6 mingw-w64-ucrt-x86_64-sdl3 mingw-w64-ucrt-x86_64-speexdsp mingw-w64-ucrt-x86_64-libsamplerate mingw-w64-ucrt-x86_64-libusb mingw-w64-ucrt-x86_64-nasm mingw-w64-ucrt-x86_64-minizip mingw-w64-ucrt-x86_64-vulkan-headers git
+pacman -S --needed make mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-libusb mingw-w64-ucrt-x86_64-hidapi mingw-w64-ucrt-x86_64-freetype mingw-w64-ucrt-x86_64-libpng mingw-w64-ucrt-x86_64-qt6 mingw-w64-ucrt-x86_64-sdl3 mingw-w64-ucrt-x86_64-sdl3-net mingw-w64-ucrt-x86_64-speexdsp mingw-w64-ucrt-x86_64-libsamplerate mingw-w64-ucrt-x86_64-libusb mingw-w64-ucrt-x86_64-nasm mingw-w64-ucrt-x86_64-minizip mingw-w64-ucrt-x86_64-vulkan-headers git
 ./Source/Script/Build.sh Release
 ```
 

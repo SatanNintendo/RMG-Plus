@@ -34,7 +34,7 @@ hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Noto Sans'; font-size:10pt; font-weight:400; font-style:normal;"&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Rosalie's Mupen GUI &lt;/span&gt;is an easy to use &amp;amp; cross-platform mupen64plus front-end written in C++ &amp;amp; Qt.&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;RMG Plus &lt;/span&gt;(a fork of Rosalie's Mupen GUI) is an easy to use &amp;amp; cross-platform mupen64plus front-end written in C++ &amp;amp; Qt.&lt;/p&gt;
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Version: {version}&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;License: GPLv3&lt;/p&gt;
@@ -82,6 +82,7 @@ li.checked::marker { content: "\2612"; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-angrylion-plus (&lt;a href="https://github.com/ata4/angrylion-rdp-plus"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/ata4/angrylion-rdp-plus&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-GLideN64 (&lt;a href="https://github.com/gonetz/GLideN64"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/gonetz/GLideN64&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-parallel (&lt;a href="https://github.com/Themaister/parallel-rdp-standalone"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/Themaister/parallel-rdp-standalone&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-softrdp (&lt;a href="https://github.com/PixelMechanic0/softrdp"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/PixelMechanic0/softrdp&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- SDL_GameControllerDB (&lt;a href="https://github.com/mdqinc/SDL_GameControllerDB"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/mdqinc/SDL_GameControllerDB&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
             <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
@@ -90,7 +91,7 @@ hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Noto Sans'; font-size:10pt; font-weight:400; font-style:normal;"&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Rosalie's Mupen GUI &lt;/span&gt;is an easy to use &amp;amp; cross-platform mupen64plus front-end written in C++ &amp;amp; Qt.&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;RMG Plus &lt;/span&gt;(a fork of Rosalie's Mupen GUI) is an easy to use &amp;amp; cross-platform mupen64plus front-end written in C++ &amp;amp; Qt.&lt;/p&gt;
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Version: {version}&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;License: GPLv3&lt;/p&gt;
@@ -138,11 +139,12 @@ li.checked::marker { content: "\2612"; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-angrylion-plus (&lt;a href="https://github.com/ata4/angrylion-rdp-plus"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/ata4/angrylion-rdp-plus&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-GLideN64 (&lt;a href="https://github.com/gonetz/GLideN64"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/gonetz/GLideN64&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-parallel (&lt;a href="https://github.com/Themaister/parallel-rdp-standalone"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/Themaister/parallel-rdp-standalone&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-softrdp (&lt;a href="https://github.com/PixelMechanic0/softrdp"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/PixelMechanic0/softrdp&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- SDL_GameControllerDB (&lt;a href="https://github.com/mdqinc/SDL_GameControllerDB"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/mdqinc/SDL_GameControllerDB&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
         </message>
         <message>
-            <source>About RMG</source>
-            <translation>About RMG</translation>
+            <source>About RMG Plus</source>
+            <translation>About RMG Plus</translation>
         </message>
     </context>
     <context>
@@ -1073,6 +1075,10 @@ li.checked::marker { content: "\2612"; }
             <translation>Adaptive</translation>
         </message>
         <message>
+            <source>Adaptive (full frame)</source>
+            <translation>Adaptive (full frame)</translation>
+        </message>
+        <message>
             <source>Advanced</source>
             <translation>Advanced</translation>
         </message>
@@ -1185,10 +1191,6 @@ li.checked::marker { content: "\2612"; }
             <translation>Moderate</translation>
         </message>
         <message>
-            <source>Adaptive (full frame)</source>
-            <translation>Adaptive (full frame)</translation>
-        </message>
-        <message>
             <source>Multithreaded rendering</source>
             <translation>Multithreaded rendering</translation>
         </message>
@@ -1253,24 +1255,24 @@ li.checked::marker { content: "\2612"; }
             <translation>Player 4</translation>
         </message>
         <message>
+            <source>RMG Plus - Audio Plugin</source>
+            <translation>RMG Plus - Audio Plugin</translation>
+        </message>
+        <message>
+            <source>RMG Plus - GameCube Adapter Input Plugin</source>
+            <translation>RMG Plus - GameCube Adapter Input Plugin</translation>
+        </message>
+        <message>
+            <source>RMG Plus - Input Plugin</source>
+            <translation>RMG Plus - Input Plugin</translation>
+        </message>
+        <message>
             <source>Reduces input lag by ~1 frame using exclusive fullscreen and a 2-image swapchain. NVIDIA/AMD only (not Intel). On Windows also set GRANITE_EXCLUSIVE_FULL_SCREEN=1 environment variable before launching the emulator.</source>
             <translation>Reduces input lag by ~1 frame using exclusive fullscreen and a 2-image swapchain. NVIDIA/AMD only (not Intel). On Windows also set GRANITE_EXCLUSIVE_FULL_SCREEN=1 environment variable before launching the emulator.</translation>
         </message>
         <message>
             <source>Resampler</source>
             <translation>Resampler</translation>
-        </message>
-        <message>
-            <source>Rosalie's Mupen GUI - Audio Plugin</source>
-            <translation>Rosalie's Mupen GUI - Audio Plugin</translation>
-        </message>
-        <message>
-            <source>Rosalie's Mupen GUI - GameCube Adapter Input Plugin</source>
-            <translation>Rosalie's Mupen GUI - GameCube Adapter Input Plugin</translation>
-        </message>
-        <message>
-            <source>Rosalie's Mupen GUI - Input Plugin</source>
-            <translation>Rosalie's Mupen GUI - Input Plugin</translation>
         </message>
         <message>
             <source>Screen size</source>
@@ -1452,8 +1454,8 @@ li.checked::marker { content: "\2612"; }
             <translation>&amp;75%</translation>
         </message>
         <message>
-            <source>&amp;About RMG</source>
-            <translation>&amp;About RMG</translation>
+            <source>&amp;About RMG Plus</source>
+            <translation>&amp;About RMG Plus</translation>
         </message>
         <message>
             <source>&amp;Audio</source>
@@ -1522,6 +1524,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>&amp;RSP</source>
             <translation>&amp;RSP</translation>
+        </message>
+        <message>
+            <source>&amp;Recent ROM</source>
+            <translation>&amp;Recent ROM</translation>
         </message>
         <message>
             <source>&amp;Refresh ROMs</source>
@@ -1616,8 +1622,8 @@ li.checked::marker { content: "\2612"; }
             <translation>Netplay</translation>
         </message>
         <message>
-            <source>Rosalie's Mupen GUI (VERSION)</source>
-            <translation>Rosalie's Mupen GUI (VERSION)</translation>
+            <source>RMG Plus (VERSION)</source>
+            <translation>RMG Plus (VERSION)</translation>
         </message>
         <message>
             <source>S&amp;hutdown</source>
@@ -1690,6 +1696,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>Start Co&amp;mbo</source>
             <translation>Start Co&amp;mbo</translation>
+        </message>
+        <message>
+            <source>Start Recent ROM</source>
+            <translation>Start Recent ROM</translation>
         </message>
         <message>
             <source>View</source>
@@ -3162,8 +3172,8 @@ li.checked::marker { content: "\2612"; }
             <translation> [N/A]</translation>
         </message>
         <message>
-            <source>Are you sure you want to exit RMG?</source>
-            <translation>Are you sure you want to exit RMG?</translation>
+            <source>Are you sure you want to exit RMG Plus?</source>
+            <translation>Are you sure you want to exit RMG Plus?</translation>
         </message>
         <message>
             <source>Are you sure you want to launch the drag &amp; dropped ROM?</source>
@@ -3180,6 +3190,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>Captured screenshot.</source>
             <translation>Captured screenshot.</translation>
+        </message>
+        <message>
+            <source>Clear Recent ROMs</source>
+            <translation>Clear Recent ROMs</translation>
         </message>
         <message>
             <source>Core Error</source>
@@ -3290,6 +3304,10 @@ li.checked::marker { content: "\2612"; }
             <translation>Failed to save state.</translation>
         </message>
         <message>
+            <source>Freeze Recent ROMs</source>
+            <translation>Freeze Recent ROMs</translation>
+        </message>
+        <message>
             <source>Loaded save state.</source>
             <translation>Loaded save state.</translation>
         </message>
@@ -3304,6 +3322,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>N64DD Disk Image (*.ndd *.d64 *.zip *.7z)</source>
             <translation>N64DD Disk Image (*.ndd *.d64 *.zip *.7z)</translation>
+        </message>
+        <message>
+            <source>No recent ROMs</source>
+            <translation>No recent ROMs</translation>
         </message>
         <message>
             <source>Open 64DD Disk</source>
@@ -3332,6 +3354,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>Playback speed: %1%</source>
             <translation>Playback speed: %1%</translation>
+        </message>
+        <message>
+            <source>ROM Not Found</source>
+            <translation>ROM Not Found</translation>
         </message>
         <message>
             <source>Save State</source>
@@ -3380,6 +3406,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>State loaded from: %1</source>
             <translation>State loaded from: %1</translation>
+        </message>
+        <message>
+            <source>The ROM file "%1" could not be found and will be removed from the recent ROM list.</source>
+            <translation>The ROM file "%1" could not be found and will be removed from the recent ROM list.</translation>
         </message>
         <message>
             <source>Volume muted</source>

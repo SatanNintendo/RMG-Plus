@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Rosalie's Mupen GUI (VERSION)</string>
+   <string>RMG Plus (VERSION)</string>
   </property>
   <property name="windowIcon">
    <iconset resource="UIResources.qrc">
@@ -84,8 +84,20 @@
      <addaction name="actionSpeed275"/>
      <addaction name="actionSpeed300"/>
     </widget>
+    <widget class="QMenu" name="menuRecentRoms">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="title">
+      <string>Start Recent ROM</string>
+     </property>
+     <property name="icon">
+      <iconset theme="refresh-line"/>
+     </property>
+    </widget>
     <addaction name="action_System_StartRom"/>
     <addaction name="action_System_OpenCombo"/>
+    <addaction name="menuRecentRoms"/>
     <addaction name="separator"/>
     <addaction name="action_System_Shutdown"/>
     <addaction name="menuReset"/>
@@ -214,6 +226,14 @@
    </property>
    <property name="text">
     <string>&amp;Start ROM</string>
+   </property>
+  </action>
+  <action name="action_System_RecentRom">
+   <property name="icon">
+    <iconset theme="file-line"/>
+   </property>
+   <property name="text">
+    <string>&amp;Recent ROM</string>
    </property>
   </action>
   <action name="action_System_OpenCombo">
@@ -475,7 +495,7 @@
     <iconset theme="information-line"/>
    </property>
    <property name="text">
-    <string>&amp;About RMG</string>
+    <string>&amp;About RMG Plus</string>
    </property>
   </action>
   <action name="action_View_Toolbar">

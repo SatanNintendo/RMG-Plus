@@ -3,7 +3,7 @@
 <component type="desktop-application">
   <!--Created with jdAppStreamEdit 9.1-->
   <id>com.github.Rosalie241.RMG</id>
-  <name>Rosalie's Mupen GUI</name>
+  <name>RMG Plus</name>
   <summary>Play Nintendo 64 games easily</summary>
   <summary xml:lang="ru">Играйте в игры Nintendo 64 без лишних сложностей</summary>
   <developer id="com.github.rosalie241">
@@ -13,8 +13,8 @@
   <project_license>GPL-3.0-only</project_license>
   <update_contact>rosalie@mailbox.org</update_contact>
   <description>
-    <p>Rosalie's Mupen GUI is an easy to use yet customizable mupen64plus front-end, allowing you to easily play Nintendo 64 games.</p>
-    <p xml:lang="ru">Rosalie's Mupen GUI — простой в использовании и гибко настраиваемый интерфейс для mupen64plus, позволяющий легко играть в игры Nintendo 64.</p>
+    <p>RMG Plus is an easy to use yet customizable mupen64plus front-end, allowing you to easily play Nintendo 64 games.</p>
+    <p xml:lang="ru">RMG Plus — простой в использовании и гибко настраиваемый интерфейс для mupen64plus, позволяющий легко играть в игры Nintendo 64.</p>
   </description>
   <screenshots>
     <screenshot type="default">
@@ -31,6 +31,19 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="v0.9.2" date="2026-12-31" type="stable">
+      <description>
+        <p>Changes:</p>
+        <ul>
+          <li>Project renamed to RMG Plus</li>
+          <li>Add Recent ROMs menu to the System menu (from RMG 0.9.2, thank you mruboy)</li>
+          <li>Fix cheat dialog allowing newlines in the notes</li>
+          <li>Fix floating point settings being read incorrectly with a comma decimal separator</li>
+          <li>Add SoftRDP to the about dialog (thank you RokkumanX)</li>
+          <li>Update mupen64plus-core and SDL_GameControllerDB</li>
+        </ul>
+      </description>
+    </release>
     <release version="v0.9.1.2" date="2026-11-27" type="stable">
       <description>
         <p>Changes:</p>

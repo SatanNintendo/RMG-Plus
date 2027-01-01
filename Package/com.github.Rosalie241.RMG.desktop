@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Rosalie's Mupen GUI
+Name=RMG Plus
 Comment=An easy to use and cross-platform mupen64plus front-end written in C++ & Qt
 Comment[ru]=Простой в использовании кроссплатформенный интерфейс для mupen64plus, написанный на C++ и Qt
 Exec=RMG %f

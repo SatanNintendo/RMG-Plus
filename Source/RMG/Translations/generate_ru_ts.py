@@ -36,7 +36,7 @@ from xml.sax.saxutils import escape as xml_escape
 # =========================================================================
 TRANSLATIONS = {
     # === MainWindow ===
-    "Rosalie's Mupen GUI (VERSION)": "Rosalie's Mupen GUI (VERSION)",
+    "RMG Plus (VERSION)": "RMG Plus (VERSION)",
     "S&ystem": "С&истема",
     "&Reset": "&Сброс",
     "&Current Save State": "&Текущий слот сохранения",
@@ -78,7 +78,7 @@ TRANSLATIONS = {
     "&Settings": "&Настройки",
     "&Fullscreen": "Во &весь экран",
     "&Github Repository": "Репозиторий &GitHub",
-    "&About RMG": "&О программе RMG",
+    "&About RMG Plus": "&О программе RMG Plus",
     "&Toolbar": "&Панель инструментов",
     "&Status Bar": "Строка &состояния",
     "&Game List": "Список &игр",
@@ -275,7 +275,7 @@ TRANSLATIONS = {
     "Open PAL PIF ROM": "Открыть PIF ROM (PAL)",
 
     # === AboutDialog ===
-    "About RMG": "О программе RMG",
+    "About RMG Plus": "О программе RMG Plus",
 
     # === LogDialog ===
 
@@ -367,7 +367,7 @@ TRANSLATIONS = {
     "<html><head/><body><p><span style=\" font-weight:700;\">No sessions were found.</span></p><p>You can create your own session or refresh the session list.</p></body></html>": "<html><head/><body><p><span style=\" font-weight:700;\">Сессии не найдены.</span></p><p>Вы можете создать свою сессию или обновить список сессий.</p></body></html>",
 
     # === RMG-Input: MainDialog ===
-    "Rosalie's Mupen GUI - Input Plugin": "Rosalie's Mupen GUI — плагин ввода",
+    "RMG Plus - Input Plugin": "RMG Plus — плагин ввода",
 
     # === Integrated third-party plugins (RMG SettingsDialog) ===
     "AziAudio-Plus HLE Audio (Mupen64Plus)": "AziAudio-Plus HLE — звуковой плагин (Mupen64Plus)",
@@ -432,7 +432,7 @@ TRANSLATIONS = {
     "Remove pak": "Извлечь Pak",
 
     # === RMG-Audio: MainDialog ===
-    "Rosalie's Mupen GUI - Audio Plugin": "Rosalie's Mupen GUI — звуковой плагин",
+    "RMG Plus - Audio Plugin": "RMG Plus — звуковой плагин",
     "Volume": "Громкость",
     "Mute": "Без звука",
     "Default frequency": "Частота по умолчанию",
@@ -562,7 +562,7 @@ TRANSLATIONS = {
     "C button treshold: 100%": "Порог кнопок C: 100%",
     "Buttons": "Кнопки",
     "Swap Z and L": "Поменять местами Z и L",
-    "Rosalie's Mupen GUI - GameCube Adapter Input Plugin": "Rosalie's Mupen GUI — плагин ввода через адаптер GameCube",
+    "RMG Plus - GameCube Adapter Input Plugin": "RMG Plus — плагин ввода через адаптер GameCube",
     # MainWindow.cpp — file dialog filters (already used tr() but missing from dict)
     "N64 ROMs & Disks (*.n64 *.z64 *.v64 *.ndd *.d64 *.zip *.7z)": "ROM-ы и диски N64 (*.n64 *.z64 *.v64 *.ndd *.d64 *.zip *.7z)",
     "N64 ROMs (*.n64 *.z64 *.v64 *.zip *.7z)": "ROM-ы N64 (*.n64 *.z64 *.v64 *.zip *.7z)",
@@ -597,7 +597,15 @@ TRANSLATIONS = {
     "CoreInit() Failed": "Сбой CoreInit()",
     "SetupVidExt() Failed": "Сбой SetupVidExt()",
     "CoreCallbacks::Init() Failed": "Сбой CoreCallbacks::Init()",
-    "Are you sure you want to exit RMG?": "Вы уверены, что хотите выйти из RMG?",
+    "Are you sure you want to exit RMG Plus?": "Вы уверены, что хотите выйти из RMG Plus?",
+    "Start Recent ROM": "Запустить недавний ROM",
+    "&Recent ROM": "&Недавний ROM",
+    "No recent ROMs": "Нет недавних ROM",
+    "Clear Recent ROMs": "Очистить список недавних ROM",
+    "Freeze Recent ROMs": "Зафиксировать список недавних ROM",
+    "ROM Not Found": "ROM не найден",
+    'The ROM file "%1" could not be found and will be removed from the recent ROM list.':
+        "Файл ROM «%1» не найден и будет удалён из списка недавних.",
     "Don't ask for confirmation again": "Больше не запрашивать подтверждение",
     "Are you sure you want to launch the drag & dropped ROM?": "Вы уверены, что хотите запустить перетащенный ROM?",
     "You're already on the latest version": "У вас уже установлена последняя версия",
@@ -996,8 +1004,8 @@ def extract_cpp_tr_strings(cpp_path):
 
 
 ABOUT_HTML_REPLACEMENTS = {
-    "is an easy to use &amp; cross-platform mupen64plus front-end written in C++ &amp; Qt.":
-        "— это удобная кроссплатформенная графическая оболочка для mupen64plus, написанная на C++ и Qt.",
+    "(a fork of Rosalie's Mupen GUI) is an easy to use &amp; cross-platform mupen64plus front-end written in C++ &amp; Qt.":
+        "(форк Rosalie's Mupen GUI) — это удобная кроссплатформенная графическая оболочка для mupen64plus, написанная на C++ и Qt.",
     "Version: {version}": "Версия: {version}",
     "License: GPLv3": "Лицензия: GPLv3",
     "Contributors:": "Участники проекта:",

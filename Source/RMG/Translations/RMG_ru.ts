@@ -19,7 +19,7 @@ hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Noto Sans'; font-size:10pt; font-weight:400; font-style:normal;"&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Rosalie's Mupen GUI &lt;/span&gt;is an easy to use &amp;amp; cross-platform mupen64plus front-end written in C++ &amp;amp; Qt.&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;RMG Plus &lt;/span&gt;(a fork of Rosalie's Mupen GUI) is an easy to use &amp;amp; cross-platform mupen64plus front-end written in C++ &amp;amp; Qt.&lt;/p&gt;
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Version: {version}&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;License: GPLv3&lt;/p&gt;
@@ -67,6 +67,7 @@ li.checked::marker { content: "\2612"; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-angrylion-plus (&lt;a href="https://github.com/ata4/angrylion-rdp-plus"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/ata4/angrylion-rdp-plus&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-GLideN64 (&lt;a href="https://github.com/gonetz/GLideN64"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/gonetz/GLideN64&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-parallel (&lt;a href="https://github.com/Themaister/parallel-rdp-standalone"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/Themaister/parallel-rdp-standalone&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-softrdp (&lt;a href="https://github.com/PixelMechanic0/softrdp"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/PixelMechanic0/softrdp&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- SDL_GameControllerDB (&lt;a href="https://github.com/mdqinc/SDL_GameControllerDB"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/mdqinc/SDL_GameControllerDB&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
             <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;meta charset="utf-8" /&gt;&lt;style type="text/css"&gt;
@@ -75,7 +76,7 @@ hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Noto Sans'; font-size:10pt; font-weight:400; font-style:normal;"&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;Rosalie's Mupen GUI &lt;/span&gt;— это удобная кроссплатформенная графическая оболочка для mupen64plus, написанная на C++ и Qt.&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:700;"&gt;RMG Plus &lt;/span&gt;(форк Rosalie's Mupen GUI) — это удобная кроссплатформенная графическая оболочка для mupen64plus, написанная на C++ и Qt.&lt;/p&gt;
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Версия: {version}&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Лицензия: GPLv3&lt;/p&gt;
@@ -123,11 +124,12 @@ li.checked::marker { content: "\2612"; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-angrylion-plus (&lt;a href="https://github.com/ata4/angrylion-rdp-plus"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/ata4/angrylion-rdp-plus&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-GLideN64 (&lt;a href="https://github.com/gonetz/GLideN64"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/gonetz/GLideN64&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-parallel (&lt;a href="https://github.com/Themaister/parallel-rdp-standalone"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/Themaister/parallel-rdp-standalone&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- mupen64plus-video-softrdp (&lt;a href="https://github.com/PixelMechanic0/softrdp"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/PixelMechanic0/softrdp&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;- SDL_GameControllerDB (&lt;a href="https://github.com/mdqinc/SDL_GameControllerDB"&gt;&lt;span style=" text-decoration: underline; color:#1d99f3;"&gt;https://github.com/mdqinc/SDL_GameControllerDB&lt;/span&gt;&lt;/a&gt;)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
         </message>
         <message>
-            <source>About RMG</source>
-            <translation>О программе RMG</translation>
+            <source>About RMG Plus</source>
+            <translation>О программе RMG Plus</translation>
         </message>
     </context>
     <context>
@@ -1058,6 +1060,10 @@ li.checked::marker { content: "\2612"; }
             <translation>Адаптивный</translation>
         </message>
         <message>
+            <source>Adaptive (full frame)</source>
+            <translation>Адаптивный (полный кадр)</translation>
+        </message>
+        <message>
             <source>Advanced</source>
             <translation>Дополнительно</translation>
         </message>
@@ -1170,10 +1176,6 @@ li.checked::marker { content: "\2612"; }
             <translation>Умеренный</translation>
         </message>
         <message>
-            <source>Adaptive (full frame)</source>
-            <translation>Адаптивный (полный кадр)</translation>
-        </message>
-        <message>
             <source>Multithreaded rendering</source>
             <translation>Многопоточный рендеринг</translation>
         </message>
@@ -1238,24 +1240,24 @@ li.checked::marker { content: "\2612"; }
             <translation>Игрок 4</translation>
         </message>
         <message>
+            <source>RMG Plus - Audio Plugin</source>
+            <translation>RMG Plus — звуковой плагин</translation>
+        </message>
+        <message>
+            <source>RMG Plus - GameCube Adapter Input Plugin</source>
+            <translation>RMG Plus — плагин ввода через адаптер GameCube</translation>
+        </message>
+        <message>
+            <source>RMG Plus - Input Plugin</source>
+            <translation>RMG Plus — плагин ввода</translation>
+        </message>
+        <message>
             <source>Reduces input lag by ~1 frame using exclusive fullscreen and a 2-image swapchain. NVIDIA/AMD only (not Intel). On Windows also set GRANITE_EXCLUSIVE_FULL_SCREEN=1 environment variable before launching the emulator.</source>
             <translation>Снижает входную задержку примерно на 1 кадр за счёт эксклюзивного полноэкранного режима и цепочки из 2 буферов. Только NVIDIA/AMD (не Intel). На Windows также установите переменную окружения GRANITE_EXCLUSIVE_FULL_SCREEN=1 перед запуском эмулятора.</translation>
         </message>
         <message>
             <source>Resampler</source>
             <translation>Ресэмплер</translation>
-        </message>
-        <message>
-            <source>Rosalie's Mupen GUI - Audio Plugin</source>
-            <translation>Rosalie's Mupen GUI — звуковой плагин</translation>
-        </message>
-        <message>
-            <source>Rosalie's Mupen GUI - GameCube Adapter Input Plugin</source>
-            <translation>Rosalie's Mupen GUI — плагин ввода через адаптер GameCube</translation>
-        </message>
-        <message>
-            <source>Rosalie's Mupen GUI - Input Plugin</source>
-            <translation>Rosalie's Mupen GUI — плагин ввода</translation>
         </message>
         <message>
             <source>Screen size</source>
@@ -1437,8 +1439,8 @@ li.checked::marker { content: "\2612"; }
             <translation>&amp;75%</translation>
         </message>
         <message>
-            <source>&amp;About RMG</source>
-            <translation>&amp;О программе RMG</translation>
+            <source>&amp;About RMG Plus</source>
+            <translation>&amp;О программе RMG Plus</translation>
         </message>
         <message>
             <source>&amp;Audio</source>
@@ -1507,6 +1509,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>&amp;RSP</source>
             <translation>&amp;RSP</translation>
+        </message>
+        <message>
+            <source>&amp;Recent ROM</source>
+            <translation>&amp;Недавний ROM</translation>
         </message>
         <message>
             <source>&amp;Refresh ROMs</source>
@@ -1601,8 +1607,8 @@ li.checked::marker { content: "\2612"; }
             <translation>Сетевая игра</translation>
         </message>
         <message>
-            <source>Rosalie's Mupen GUI (VERSION)</source>
-            <translation>Rosalie's Mupen GUI (VERSION)</translation>
+            <source>RMG Plus (VERSION)</source>
+            <translation>RMG Plus (VERSION)</translation>
         </message>
         <message>
             <source>S&amp;hutdown</source>
@@ -1675,6 +1681,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>Start Co&amp;mbo</source>
             <translation>Запуск-ко&amp;мбо</translation>
+        </message>
+        <message>
+            <source>Start Recent ROM</source>
+            <translation>Запустить недавний ROM</translation>
         </message>
         <message>
             <source>View</source>
@@ -3147,8 +3157,8 @@ li.checked::marker { content: "\2612"; }
             <translation> [н/д]</translation>
         </message>
         <message>
-            <source>Are you sure you want to exit RMG?</source>
-            <translation>Вы уверены, что хотите выйти из RMG?</translation>
+            <source>Are you sure you want to exit RMG Plus?</source>
+            <translation>Вы уверены, что хотите выйти из RMG Plus?</translation>
         </message>
         <message>
             <source>Are you sure you want to launch the drag &amp; dropped ROM?</source>
@@ -3165,6 +3175,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>Captured screenshot.</source>
             <translation>Снимок экрана сделан.</translation>
+        </message>
+        <message>
+            <source>Clear Recent ROMs</source>
+            <translation>Очистить список недавних ROM</translation>
         </message>
         <message>
             <source>Core Error</source>
@@ -3275,6 +3289,10 @@ li.checked::marker { content: "\2612"; }
             <translation>Не удалось сохранить состояние.</translation>
         </message>
         <message>
+            <source>Freeze Recent ROMs</source>
+            <translation>Зафиксировать список недавних ROM</translation>
+        </message>
+        <message>
             <source>Loaded save state.</source>
             <translation>Сохранение состояния загружено.</translation>
         </message>
@@ -3289,6 +3307,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>N64DD Disk Image (*.ndd *.d64 *.zip *.7z)</source>
             <translation>Образ диска N64DD (*.ndd *.d64 *.zip *.7z)</translation>
+        </message>
+        <message>
+            <source>No recent ROMs</source>
+            <translation>Нет недавних ROM</translation>
         </message>
         <message>
             <source>Open 64DD Disk</source>
@@ -3317,6 +3339,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>Playback speed: %1%</source>
             <translation>Скорость воспроизведения: %1%</translation>
+        </message>
+        <message>
+            <source>ROM Not Found</source>
+            <translation>ROM не найден</translation>
         </message>
         <message>
             <source>Save State</source>
@@ -3365,6 +3391,10 @@ li.checked::marker { content: "\2612"; }
         <message>
             <source>State loaded from: %1</source>
             <translation>Состояние загружено из: %1</translation>
+        </message>
+        <message>
+            <source>The ROM file "%1" could not be found and will be removed from the recent ROM list.</source>
+            <translation>Файл ROM «%1» не найден и будет удалён из списка недавних.</translation>
         </message>
         <message>
             <source>Volume muted</source>

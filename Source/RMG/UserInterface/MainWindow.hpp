@@ -178,6 +178,11 @@ class MainWindow : public QMainWindow, private Ui::MainWindow
     void addActions(void);
     void removeActions(void);
 
+    void addRecentRom(QString file);
+    void launchRecentRom(QString file);
+    void removeRecentRom(QString file);
+    void refreshRecentRomMenu(void);
+
 #ifdef UPDATER
     void checkForUpdates(bool silent, bool force);
 #endif // UPDATER

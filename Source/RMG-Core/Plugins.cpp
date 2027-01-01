@@ -365,7 +365,7 @@ static void restore_plugin_language_environment(const std::string& previousLangu
 #endif
 }
 
-static bool open_plugin_config(CorePluginType type, void* parent, bool romConfig, std::filesystem::path file)
+static bool open_plugin_config(CorePluginType type, void* parent, bool romConfig, const std::filesystem::path& file)
 {
     std::string error;
     m64p_error ret;
