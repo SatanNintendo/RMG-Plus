@@ -1,4 +1,4 @@
-name: RMG Release
+name: RMG Plus Release
 
 # =============================================================================
 # Manual release build workflow for RMG.
@@ -16,7 +16,7 @@ name: RMG Release
 #   - Adds SHA256 checksums and a GitHub Release step
 #
 # Usage:
-#   1. Go to Actions → "RMG Release" → "Run workflow"
+#   1. Go to Actions → "RMG Plus Release" → "Run workflow"
 #   2. (Optional) Enter a version tag like "v1.2.3"
 #   3. (Optional) Toggle "Create GitHub Release"
 #   4. Wait ~25-35 minutes for all three jobs to finish
@@ -435,7 +435,7 @@ jobs:
           #   - attached binaries + checksums
           generate_release_notes: true
           body: |
-            ## RMG ${{ steps.tag.outputs.tag }}
+            ## RMG Plus ${{ steps.tag.outputs.tag }}
 
             ### Install
 
