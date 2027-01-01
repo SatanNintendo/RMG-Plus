@@ -80,7 +80,7 @@ funcptr IntGetProcAddress(const char* name)
     }
 }
 
-void screen_init(struct n64video_config* config)
+bool screen_init(struct n64video_config* config)
 {
     m_exclusive = config->vi.exclusive;
 
@@ -121,21 +121,22 @@ void screen_init(struct n64video_config* config)
     m_dc = GetDC(gfx.hWnd);
     if (!m_dc) {
         msg_error("Can't get device context.");
-        return;
+        return false;
     }
 
     int32_t win_pf = ChoosePixelFormat(m_dc, &win_pfd);
-    if (!win_pf) {
-        msg_error("Can't choose pixel format.");
-        return;
+    if (!win_pf || !SetPixelFormat(m_dc, win_pf, &win_pfd)) {
+        msg_error("Can't set pixel format.");
+        screen_close();
+        return false;
     }
-    SetPixelFormat(m_dc, win_pf, &win_pfd);
 
     // create legacy context, required for wglGetProcAddress to work properly
     m_glrc = wglCreateContext(m_dc);
     if (!m_glrc || !wglMakeCurrent(m_dc, m_glrc)) {
         msg_error("Can't create OpenGL context.");
-        return;
+        screen_close();
+        return false;
     }
 
     // load wgl extension
@@ -150,15 +151,30 @@ void screen_init(struct n64video_config* config)
     };
 
     // create the actual context
-    m_glrc_core = wglCreateContextAttribsARB(m_dc, m_glrc, attribs);
+    if (wglCreateContextAttribsARB) {
+        m_glrc_core = wglCreateContextAttribsARB(m_dc, m_glrc, attribs);
+    }
     if (!m_glrc_core || !wglMakeCurrent(m_dc, m_glrc_core)) {
-        // rendering probably still works with the legacy context, so just send
-        // a warning
+        // The legacy context remains current as a fallback. vdac_init() will
+        // reject it if it cannot provide the OpenGL functions the renderer needs.
         msg_warning("Can't create OpenGL 3.3 core context.");
+        if (m_glrc_core) {
+            wglDeleteContext(m_glrc_core);
+            m_glrc_core = NULL;
+        }
+        if (!wglMakeCurrent(m_dc, m_glrc)) {
+            msg_error("Can't restore legacy OpenGL context.");
+            screen_close();
+            return false;
+        }
     }
 
-    // enable or disable vsync
-    wglSwapIntervalEXT(config->vi.vsync ? 1 : 0);
+    // enable or disable vsync when the extension is available
+    if (wglSwapIntervalEXT) {
+        wglSwapIntervalEXT(config->vi.vsync ? 1 : 0);
+    }
+
+    return true;
 }
 
 void screen_adjust(int32_t width_out, int32_t height_out, int32_t* width, int32_t* height, int32_t* x, int32_t* y)
@@ -297,9 +313,23 @@ void screen_toggle_fullscreen(void)
 
 void screen_close(void)
 {
-    if (m_glrc_core) {
-        wglDeleteContext(m_glrc_core);
+    HGLRC currentContext = wglGetCurrentContext();
+    if (currentContext == m_glrc_core || currentContext == m_glrc) {
+        wglMakeCurrent(NULL, NULL);
     }
 
-    wglDeleteContext(m_glrc);
+    if (m_glrc_core) {
+        wglDeleteContext(m_glrc_core);
+        m_glrc_core = NULL;
+    }
+
+    if (m_glrc) {
+        wglDeleteContext(m_glrc);
+        m_glrc = NULL;
+    }
+
+    if (m_dc) {
+        ReleaseDC(gfx.hWnd, m_dc);
+        m_dc = NULL;
+    }
 }
