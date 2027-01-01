@@ -30,10 +30,9 @@ on:
     inputs:
       version_tag:
         description: >-
-          Tag name for the release (e.g. "v1.2.3").
-          Leave empty to use "git describe --tags --always".
-          When "Create GitHub Release" is enabled, this tag is created
-          (or updated) on the workflow's commit.
+          Version tag to build and release (e.g. "v0.9.3").
+          Leave empty to use the repository VERSION file.
+          This version is used by the app, installer, AppImage and artifact names.
         required: false
         default: ''
         type: string
@@ -121,10 +120,25 @@ jobs:
             libxkbcommon-dev libdrm-dev libgbm-dev libgl1-mesa-dev libgles2-mesa-dev \
             libegl1-mesa-dev libdbus-1-dev libibus-1.0-dev libudev-dev
 
-      - name: Prepare Environment
+      - name: Prepare Version
+        env:
+          INPUT_VERSION_TAG: ${{ github.event.inputs.version_tag }}
         run: |
-          # GIT_REVISION is used to name the uploaded artifact folder.
-          echo "GIT_REVISION=$(git describe --tags --always)" >> $GITHUB_ENV
+          version_tag="${INPUT_VERSION_TAG:-}"
+          if [[ -z "$version_tag" ]]; then
+            version_tag="$(tr -d '\r\n' < VERSION)"
+          fi
+          version="${version_tag#v}"
+          if [[ ! "$version" =~ ^[0-9]+(\.[0-9]+){1,3}([+-][A-Za-z0-9.-]+)?$ ]]; then
+            echo "::error::Invalid application version '$version_tag' — expected a numeric version such as v0.9.2."
+            exit 1
+          fi
+          version_tag="v$version"
+          {
+            echo "APP_VERSION=$version"
+            echo "APP_VERSION_TAG=$version_tag"
+          } >> "$GITHUB_ENV"
+          echo "Building RMG Plus $version_tag"
 
       - name: Build SDL3
         run: |
@@ -162,7 +176,7 @@ jobs:
           cmake --build "$sdlnet_dir/build" --parallel "$(nproc)"
           sudo cmake --install "$sdlnet_dir/build" --prefix /usr/
 
-      - name: Build RMG (Linux, install for AppImage)
+      - name: Build RMG Plus (Linux, install for AppImage)
         run: |
           export src_dir="$(pwd)"
           export build_dir="$(pwd)/Build/AppImage"
@@ -175,6 +189,7 @@ jobs:
                 -DUSE_ANGRYLION=${{ env.RMG_FEATURES }} \
                 -DUPDATER=${{ env.RMG_FEATURES }} \
                 -DAPPIMAGE_UPDATER=${{ env.RMG_FEATURES }} \
+                -DRMG_VERSION_OVERRIDE="$APP_VERSION" \
                 -DPORTABLE_INSTALL=OFF \
                 -DCMAKE_INSTALL_PREFIX="/usr" \
                 -DCMAKE_INSTALL_LIBDIR="lib" \
@@ -189,7 +204,7 @@ jobs:
           ./Package/AppImage/Create.sh
         shell: bash
 
-      - name: Generate SHA256 checksums
+      - name: Generate SHA256 checksums (RMG Plus)
         run: |
           cd Bin
           # Compute sha256 for every AppImage produced.
@@ -198,10 +213,10 @@ jobs:
           echo "Checksums:"
           cat SHA256SUMS-Linux.txt
 
-      - name: Upload RMG (AppImage)
+      - name: Upload RMG Plus (AppImage)
         uses: actions/upload-artifact@v7
         with:
-          name: RMG-Portable-Linux64-${{ env.GIT_REVISION }}
+          name: RMG-Plus-Portable-Linux64-${{ env.APP_VERSION_TAG }}
           path: |
             Bin/*.AppImage
             Bin/SHA256SUMS-Linux.txt
@@ -253,13 +268,25 @@ jobs:
             mingw-w64-ucrt-x86_64-zstd
             git
 
-      - name: Prepare Environment
+      - name: Prepare Version
+        env:
+          INPUT_VERSION_TAG: ${{ github.event.inputs.version_tag }}
         run: |
-          $env:revision = git describe --tags --always
-          echo "GIT_REVISION=$env:revision" >> $env:GITHUB_ENV
+          $versionTag = $env:INPUT_VERSION_TAG
+          if ([string]::IsNullOrWhiteSpace($versionTag)) {
+              $versionTag = (Get-Content VERSION -Raw).Trim()
+          }
+          $version = $versionTag -replace '^v', ''
+          if ($version -notmatch '^\d+(\.\d+){1,3}([+-][A-Za-z0-9.-]+)?$') {
+              throw "Invalid application version '$versionTag' — expected a numeric version such as v0.9.2."
+          }
+          $versionTag = "v$version"
+          "APP_VERSION=$version" >> $env:GITHUB_ENV
+          "APP_VERSION_TAG=$versionTag" >> $env:GITHUB_ENV
+          Write-Host "Building RMG Plus $versionTag"
         shell: pwsh
 
-      - name: Build RMG (Windows Portable)
+      - name: Build RMG Plus (Windows Portable)
         run: |
           export src_dir="$(pwd)"
           export build_dir="$(pwd)/Build/Release"
@@ -269,6 +296,7 @@ jobs:
                 -DVRU=${{ env.RMG_FEATURES }} \
                 -DUSE_ANGRYLION=${{ env.RMG_FEATURES }} \
                 -DUPDATER=${{ env.RMG_FEATURES }} \
+                -DRMG_VERSION_OVERRIDE="$APP_VERSION" \
                 -DPORTABLE_INSTALL=ON \
                 -G "MSYS Makefiles"
 
@@ -321,7 +349,7 @@ jobs:
           $ErrorActionPreference = "Stop"
           Set-Location -Path "Bin\Release"
           $out = "SHA256SUMS-Windows.txt"
-          "SHA256 checksums for Windows portable build" | Out-File -FilePath $out -Encoding ascii
+          "SHA256 checksums for RMG Plus Windows portable build" | Out-File -FilePath $out -Encoding ascii
           "Generated: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss UTC' )" | Out-File -FilePath $out -Append -Encoding ascii
           "----------------------------------------------------------------" | Out-File -FilePath $out -Append -Encoding ascii
           Get-ChildItem -File | Where-Object { $_.Name -ne $out } | ForEach-Object {
@@ -331,18 +359,18 @@ jobs:
           Get-Content $out
         shell: pwsh
 
-      - name: Upload RMG (Portable)
+      - name: Upload RMG Plus (Portable)
         uses: actions/upload-artifact@v7
         with:
-          name: RMG-Portable-Windows64-${{ env.GIT_REVISION }}
+          name: RMG-Plus-Portable-Windows64-${{ env.APP_VERSION_TAG }}
           path: Bin/Release/*
           if-no-files-found: error
           retention-days: 90
 
-      - name: Upload RMG (Installer)
+      - name: Upload RMG Plus (Installer)
         uses: actions/upload-artifact@v7
         with:
-          name: RMG-Setup-Windows64-${{ env.GIT_REVISION }}
+          name: RMG-Plus-Setup-Windows64-${{ env.APP_VERSION_TAG }}
           path: Bin/*.exe
           if-no-files-found: error
           retention-days: 90
@@ -367,15 +395,18 @@ jobs:
 
       - name: Determine release tag
         id: tag
+        env:
+          INPUT_VERSION_TAG: ${{ github.event.inputs.version_tag }}
         run: |
-          # Use the explicit version_tag if provided, otherwise fall back
-          # to `git describe --tags --always` (e.g. "v1.0-5-g123abc").
-          INPUT_TAG="${{ github.event.inputs.version_tag }}"
+          # Use the same version selected by the build jobs. When no
+          # override was entered, VERSION is the canonical release version.
+          INPUT_TAG="${INPUT_VERSION_TAG:-}"
           if [ -n "$INPUT_TAG" ]; then
             TAG="$INPUT_TAG"
           else
-            TAG="$(git describe --tags --always)"
+            TAG="$(tr -d '\r\n' < VERSION)"
           fi
+          TAG="v${TAG#v}"
 
           # Basic sanitization: only allow alphanumerics, dot, dash, plus.
           # This guards against accidentally injecting shell metacharacters
@@ -397,6 +428,8 @@ jobs:
           # in the next step.
 
       - name: Prepare release assets and combined checksums
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
         run: |
           set -e
           mkdir -p release-assets
@@ -404,6 +437,19 @@ jobs:
           echo "::group::Downloaded artifact tree"
           find artifacts -type f | sort
           echo "::endgroup::"
+
+          # Publish a real portable ZIP in addition to the Actions artifact.
+          # The in-app Windows updater selects the portable .zip asset from
+          # GitHub Releases, while download-artifact expands the Actions
+          # artifact into its own directory.
+          portable_artifact="artifacts/RMG-Plus-Portable-Windows64-${RELEASE_TAG}"
+          portable_zip="$GITHUB_WORKSPACE/release-assets/RMG-Plus-Portable-Windows64-${RELEASE_TAG}.zip"
+          if [[ ! -d "$portable_artifact" ]]; then
+            echo "::error::Windows portable artifact directory not found: $portable_artifact"
+            exit 1
+          fi
+          (cd "$portable_artifact" && zip -qr "$portable_zip" .)
+          unzip -tq "$portable_zip"
 
           # Flatten every file into release-assets/, but skip the per-build
           # SHA256SUMS-*.txt files (we generate a single unified one below).
@@ -426,7 +472,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.tag }}
-          name: ${{ steps.tag.outputs.tag }}
+          name: RMG Plus ${{ steps.tag.outputs.tag }}
           # generate_release_notes creates an auto-generated changelog
           # section using GitHub's built-in PR/commit summary mechanism.
           # Combined with body below, the release page shows:
@@ -439,9 +485,9 @@ jobs:
 
             ### Install
 
-            * **Linux**: download `RMG-Portable-Linux64-*.AppImage`, make it executable (`chmod +x RMG-*.AppImage`), and run it.
-            * **Windows (installer)**: download `RMG-Setup-Windows64-*.exe` and run it.
-            * **Windows (portable)**: download `RMG-Portable-Windows64-*` (zip), extract it anywhere, and run `RMG.exe`.
+            * **Linux**: download `RMG-Plus-Portable-Linux64-*.AppImage`, make it executable (`chmod +x RMG-Plus-Portable-Linux64-*.AppImage`), and run it.
+            * **Windows (installer)**: download `RMG-Plus-Setup-Windows64-*.exe` and run it.
+            * **Windows (portable)**: download `RMG-Plus-Portable-Windows64-*.zip`, extract it anywhere, and run `RMG.exe`.
 
             ### Verifying downloads
 
