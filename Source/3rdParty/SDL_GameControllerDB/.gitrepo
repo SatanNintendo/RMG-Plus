@@ -6,7 +6,7 @@
 [subrepo]
 	remote = git@github.com:/gabomdq/SDL_GameControllerDB.git
 	branch = master
-	commit = 65490d3c39825a84f9c2cb4fa9bc359284f37ca2
-	parent = 8552e07ed8d2d06bf9638aa76ac30c06d58ff147
+	commit = 3fcd764d7663159540146fc2840e044938581c1e
+	parent = f553d10b3412385e869f568037511c534a54c791
 	method = merge
 	cmdver = 0.4.9
