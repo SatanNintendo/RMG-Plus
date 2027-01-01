@@ -30,9 +30,15 @@ target_include_directories(RMG-Input-GCA PRIVATE
     ${LIBUSB1_INCLUDE_DIRS}
 )
 
-target_link_libraries(RMG-Input-GCA 
-    RMG-Core 
-    ${LIBUSB1_LIBRARIES} 
-    Qt6::Gui Qt6::Widgets Qt6::Svg 
-    atomic # needed by GCC due to std::atomic usage
+target_link_libraries(RMG-Input-GCA
+    RMG-Core
+    ${LIBUSB1_LIBRARIES}
+    Qt6::Gui Qt6::Widgets Qt6::Svg
 )
+
+# GCC may require libatomic on Unix-like targets for std::atomic operations.
+# MinGW/UCRT64 provides the required atomic operations through its runtime
+# built-ins and does not provide a separate libatomic archive.
+if (NOT WIN32)
+    target_link_libraries(RMG-Input-GCA PRIVATE atomic)
+endif()
