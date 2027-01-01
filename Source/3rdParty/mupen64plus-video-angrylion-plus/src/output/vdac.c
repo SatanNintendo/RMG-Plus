@@ -210,16 +210,28 @@ static GLuint gl_shader_link(GLuint vert, GLuint frag)
     return program;
 }
 
-void vdac_init(struct n64video_config* config)
+bool vdac_init(struct n64video_config* config)
 {
-    screen_init(config);
+    if (!screen_init(config)) {
+        return false;
+    }
 
 #ifndef GLES
     // load OpenGL function pointers
-    ogl_LoadFunctions();
+    if (ogl_LoadFunctions() == ogl_LOAD_FAILED ||
+        !glGetString || !glCreateShader || !glGenVertexArrays || !glGenFramebuffers) {
+        msg_error("angrylion-plus: Failed to load required OpenGL functions");
+        screen_close();
+        return false;
+    }
 #endif
 
     const char* gl_version = (const char*)glGetString(GL_VERSION);
+    if (!gl_version) {
+        msg_error("angrylion-plus: glGetString(GL_VERSION) returned NULL (no valid OpenGL context)");
+        screen_close();
+        return false;
+    }
 
 #ifndef GLES
     const int is_gles = strstr(gl_version, "OpenGL ES") != NULL;
@@ -295,6 +307,7 @@ void vdac_init(struct n64video_config* config)
 
     // check if there was an error when using any of the commands above
     gl_check_errors();
+    return true;
 }
 
 void vdac_read(struct n64video_frame_buffer* fb, bool alpha)
@@ -353,13 +366,15 @@ void vdac_write(struct n64video_frame_buffer* fb)
     bool raw_size_changed = m_rawtex_width != fb->width || m_rawtex_height != fb->height;
     bool fb_size_changed = m_fbtex_width != fb->width || m_fbtex_height != fb->height_out;
 
+    // Restore the texture binding and unpack row length in case a frontend
+    // overlay/OSD changed shared OpenGL state between frames.
+    glBindTexture(GL_TEXTURE_2D, m_rawtex);
+    glPixelStorei(GL_UNPACK_ROW_LENGTH, fb->pitch);
+
     // check if the framebuffer size has changed
     if (raw_size_changed) {
         m_rawtex_width = fb->width;
         m_rawtex_height = fb->height;
-
-        // set pitch for all unpacking operations
-        glPixelStorei(GL_UNPACK_ROW_LENGTH, fb->pitch);
 
         // reallocate texture buffer on GPU
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, m_rawtex_width,
@@ -450,6 +465,11 @@ void vdac_sync(bool valid)
             out_height = win_height;
         }
     }
+
+    // Restore bindings that a frontend overlay/OSD may have changed.
+    glUseProgram(m_program);
+    glBindVertexArray(m_vao);
+    glBindTexture(GL_TEXTURE_2D, m_rawtex);
 
     if (m_fbo_enabled) {
         // framebuffer post-processing

@@ -139,7 +139,10 @@ int wgl_LoadFunctions(HDC hdc)
 	_ptrc_wglGetExtensionsStringARB = (const char * (CODEGEN_FUNCPTR *)(HDC))IntGetProcAddress("wglGetExtensionsStringARB");
 	if(!_ptrc_wglGetExtensionsStringARB) return wgl_LOAD_FAILED;
 	
-	ProcExtsFromExtString((const char *)_ptrc_wglGetExtensionsStringARB(hdc));
+	const char *extensions = _ptrc_wglGetExtensionsStringARB(hdc);
+	if (!extensions) return wgl_LOAD_FAILED;
+
+	ProcExtsFromExtString(extensions);
 	return wgl_LOAD_SUCCEEDED;
 }
 

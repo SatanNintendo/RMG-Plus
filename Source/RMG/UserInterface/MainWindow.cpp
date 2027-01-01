@@ -35,6 +35,8 @@
 #include <QNetworkAccessManager>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QRegularExpression>
+#include <QVersionNumber>
 #endif // UPDATER
 #ifdef NETPLAY
 #include <QWebSocket>
@@ -84,6 +86,30 @@
 #include <RMG-Core/Video.hpp>
 #include <RMG-Core/Core.hpp>
 #include <RMG-Core/Key.hpp>
+
+#ifdef UPDATER
+namespace
+{
+QVersionNumber parseReleaseVersion(QString version)
+{
+    version = version.trimmed();
+    if (version.startsWith(QLatin1Char('v'), Qt::CaseInsensitive))
+    {
+        version.remove(0, 1);
+    }
+
+    // Only compare plain numeric release tags. Reject suffixes and malformed
+    // tags rather than accidentally offering an unsuitable build.
+    static const QRegularExpression versionPattern(QStringLiteral("^[0-9]+(?:\\.[0-9]+)*$"));
+    if (!versionPattern.match(version).hasMatch())
+    {
+        return QVersionNumber();
+    }
+
+    return QVersionNumber::fromString(version);
+}
+}
+#endif // UPDATER
 
 using namespace UserInterface;
 using namespace Utilities;
@@ -1515,9 +1541,11 @@ void MainWindow::checkForUpdates(bool silent, bool force)
         return;
     }
 
-    // only check for updates on the stable versions unless forced
+    // Only check automatically for a valid stable numeric version. The
+    // release API uses tags prefixed with "v", while CoreGetVersion() may
+    // return the same version without that prefix.
     QString currentVersion = QString::fromStdString(CoreGetVersion());
-    if (!force && currentVersion.size() != 6)
+    if (!force && parseReleaseVersion(currentVersion).isNull())
     {
         return;
     }
@@ -1545,7 +1573,7 @@ void MainWindow::checkForUpdates(bool silent, bool force)
     QNetworkAccessManager* networkAccessManager = new QNetworkAccessManager(this);
     connect(networkAccessManager, &QNetworkAccessManager::finished, this, &MainWindow::on_networkAccessManager_Finished);
     networkAccessManager->setTransferTimeout(15000);
-    networkAccessManager->get(QNetworkRequest(QUrl("https://api.github.com/repos/Rosalie241/RMG/releases/latest")));
+    networkAccessManager->get(QNetworkRequest(QUrl("https://api.github.com/repos/SatanNintendo/RMG-Plus/releases/latest")));
 }
 #endif // UPDATER
 
@@ -1808,8 +1836,22 @@ void MainWindow::on_networkAccessManager_Finished(QNetworkReply* reply)
 
     reply->deleteLater();
 
-    // do nothing when versions match
-    if (currentVersion == latestVersion)
+    const QVersionNumber currentRelease = parseReleaseVersion(currentVersion);
+    const QVersionNumber latestRelease = parseReleaseVersion(latestVersion);
+    if (currentRelease.isNull() || latestRelease.isNull())
+    {
+        if (!this->ui_SilentUpdateCheck)
+        {
+            this->showErrorMessage(tr("Failed to check for updates"),
+                tr("The GitHub release contains an invalid version tag."));
+        }
+        return;
+    }
+
+    // Do not offer an update when the installed build is already at the
+    // latest release or newer than it. This prevents accidental downgrades
+    // when the fork's latest GitHub release tag lags behind the build version.
+    if (QVersionNumber::compare(latestRelease, currentRelease) <= 0)
     {
         if (!this->ui_SilentUpdateCheck)
         {
@@ -2336,7 +2378,7 @@ void MainWindow::on_Action_Netplay_ViewSession(void)
 
 void MainWindow::on_Action_Help_Github(void)
 {
-    QDesktopServices::openUrl(QUrl("https://github.com/Rosalie241/RMG"));
+    QDesktopServices::openUrl(QUrl("https://github.com/SatanNintendo/RMG-Plus"));
 }
 
 void MainWindow::on_Action_Help_About(void)

@@ -14,6 +14,8 @@
 #include <string.h>
 #include <stdlib.h>
 
+extern bool m_video_initialized;
+
 #define SECTION_GENERAL "General"
 #define SECTION_VIDEO_INTERFACE "VideoInterface"
 #define SECTION_DISPLAY_PROCESSOR "DisplayProcessor"
@@ -386,13 +388,20 @@ bool config_save(void)
 void config_update(void)
 {
     if (config_stale) {
-        vdac_close();
-        screen_close();
-        n64video_close();
+        // vdac_close() also tears down the window/context; do not close it
+        // twice or call screen_init() separately (vdac_init() owns that step).
+        if (m_video_initialized) {
+            vdac_close();
+            n64video_close();
+            m_video_initialized = false;
+        }
 
         n64video_init(&config);
-        screen_init(&config);
-        vdac_init(&config);
+        if (vdac_init(&config)) {
+            m_video_initialized = true;
+        } else {
+            n64video_close();
+        }
 
         config_stale = false;
     }

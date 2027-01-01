@@ -17,6 +17,11 @@ GFX_INFO gfx;
 static bool m_warn_hle;
 static char m_screenshot_path[MAX_PATH];
 
+// The Zilmar 1.3 ABI has a void RomOpen callback, so it cannot report
+// initialization failure to the host. Keep callbacks inert until the video
+// output has been initialized successfully.
+bool m_video_initialized;
+
 static bool is_valid_ptr(void *ptr, uint32_t bytes)
 {
     SIZE_T dwSize;
@@ -249,17 +254,23 @@ EXPORT void CALL ProcessDList(void)
 
 EXPORT void CALL ProcessRDPList(void)
 {
-    n64video_process_list();
+    if (m_video_initialized) {
+        n64video_process_list();
+    }
 }
 
 EXPORT void CALL RomClosed(void)
 {
-    vdac_close();
-    n64video_close();
+    if (m_video_initialized) {
+        vdac_close();
+        n64video_close();
+        m_video_initialized = false;
+    }
 }
 
 EXPORT void CALL RomOpen(void)
 {
+    m_video_initialized = false;
     config_load();
     struct n64video_config* config = config_get();
 
@@ -281,7 +292,12 @@ EXPORT void CALL RomOpen(void)
     config->gfx.dp_reg = (uint32_t**)&gfx.DPC_START_REG;
 
     n64video_init(config);
-    vdac_init(config);
+    if (!vdac_init(config)) {
+        n64video_close();
+        return;
+    }
+
+    m_video_initialized = true;
 }
 
 EXPORT void CALL ShowCFB(void)
@@ -290,6 +306,10 @@ EXPORT void CALL ShowCFB(void)
 
 EXPORT void CALL UpdateScreen(void)
 {
+    if (!m_video_initialized) {
+        return;
+    }
+
     struct n64video_frame_buffer fb;
     n64video_update_screen(&fb);
 
