@@ -40,5 +40,6 @@ target_link_libraries(RMG-Input-GCA
 # MinGW/UCRT64 provides the required atomic operations through its runtime
 # built-ins and does not provide a separate libatomic archive.
 if (NOT WIN32)
-    target_link_libraries(RMG-Input-GCA PRIVATE atomic)
+    # Keep the plain target_link_libraries signature used above.
+    target_link_libraries(RMG-Input-GCA atomic)
 endif()
