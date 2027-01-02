@@ -2062,6 +2062,14 @@ void TextureCache::toggleDumpTex()
 
 void TextureCache::update(u32 _t)
 {
+	// Accurate texture path: the second texel comes from the base tile, whatever tile+1 holds.
+	// This has to be checked before the texture mode of tile+1, which may be a leftover too.
+	if (_t == 1 && needReplaceTex1ByTex0Accurate() && current[0] != nullptr) {
+		current[1] = current[0];
+		activateTexture(1, current[1]);
+		return;
+	}
+
 	const gDPTile * pTile = gSP.textureTile[_t];
 	switch (pTile->textureMode) {
 	case TEXTUREMODE_BGIMAGE:
@@ -2212,3 +2220,18 @@ bool needReplaceTex1ByTex0()
 	   gSP.texture.level == 0 && gDP.otherMode.textureLOD == G_TL_LOD && gDP.otherMode.textureDetail == G_TD_CLAMP;
 }
 
+
+bool needReplaceTex1ByTex0Accurate()
+{
+	// With LOD enabled, no mip levels (level 0) and clamp detail mode, the RDP reads
+	// both TEXEL0 and TEXEL1 from the base tile. Combiners which use LOD_FRACTION are
+	// handled by the mipmap shader, so they are left alone here.
+	if (config.generalEmulation.enableInaccurateTextureCoordinates != 0 ||
+		gSP.texture.level != 0 ||
+		gDP.otherMode.textureLOD != G_TL_LOD ||
+		gDP.otherMode.textureDetail != G_TD_CLAMP)
+		return false;
+
+	const graphics::CombinerProgram * pCombiner = currentCombiner();
+	return pCombiner != nullptr && pCombiner->usesTile(0) && !pCombiner->usesLOD();
+}

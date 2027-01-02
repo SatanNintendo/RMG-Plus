@@ -2267,7 +2267,12 @@ void gSPClearGeometryMode( u32 mode )
 void gSPSetOtherMode_H(u32 _length, u32 _shift, u32 _data)
 {
 	const u32 mask = (((u64)1 << _length) - 1) << _shift;
+	const u32 prevOtherModeH = gDP.otherMode.h;
 	gDP.otherMode.h = (gDP.otherMode.h&(~mask)) | _data;
+
+	// Texture LOD and detail mode select the tile used for TEXEL1
+	if ((prevOtherModeH ^ gDP.otherMode.h) & 0x00070000)
+		gDP.changed |= CHANGED_TILE;
 
 	if (mask & 0x00300000)  // cycle type
 		gDP.changed |= CHANGED_CYCLETYPE;

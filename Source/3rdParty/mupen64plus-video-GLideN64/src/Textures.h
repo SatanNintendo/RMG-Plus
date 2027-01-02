@@ -124,6 +124,7 @@ void getTextureShiftScale(u32 tile, const TextureCache & cache, f32 & shiftScale
 
 // Check for situation when Tex0 is used instead of Tex1
 bool needReplaceTex1ByTex0();
+bool needReplaceTex1ByTex0Accurate();
 
 inline TextureCache & textureCache()
 {
