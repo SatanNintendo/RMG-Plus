@@ -77,10 +77,15 @@ f32 calcShiftScaleT(const gDPTile & _tile, s16 * _t)
 
 void gDPSetOtherMode( u32 mode0, u32 mode1 )
 {
+	const u32 prevOtherModeH = gDP.otherMode.h;
 	gDP.otherMode.h = mode0;
 	gDP.otherMode.l = mode1;
 
 	gDP.changed |= CHANGED_RENDERMODE | CHANGED_CYCLETYPE | CHANGED_ALPHACOMPARE;
+
+	// Texture LOD and detail mode select the tile used for TEXEL1
+	if ((prevOtherModeH ^ gDP.otherMode.h) & 0x00070000)
+		gDP.changed |= CHANGED_TILE;
 
 #ifdef DEBUG_DUMP
 	DebugMsg( DEBUG_NORMAL, "gDPSetOtherMode( %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s, %s | %s | %s%s%s%s%s | %s | %s%s%s );\n",

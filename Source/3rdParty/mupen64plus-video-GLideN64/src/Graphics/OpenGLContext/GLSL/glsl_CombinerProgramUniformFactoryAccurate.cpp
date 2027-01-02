@@ -256,7 +256,9 @@ public:
 			if (!m_useTile[t])
 				continue;
 
-			gDPTile * pTile = gSP.textureTile[t];
+			// TEXEL1 may have to be read with the parameters of the base tile
+			const u32 tileIdx = (t == 1 && needReplaceTex1ByTex0Accurate()) ? 0 : t;
+			gDPTile * pTile = gSP.textureTile[tileIdx];
 			CachedTexture * pTexture = cache.current[t];
 			if (pTile == nullptr || pTexture == nullptr)
 				continue;
