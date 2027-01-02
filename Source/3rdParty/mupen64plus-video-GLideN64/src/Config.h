@@ -64,6 +64,7 @@ struct Config
 		u32 enableHWLighting;
 		u32 enableCoverage;
 		u32 enableClipping;
+		u32 polygonSeamFix; // Edge expansion of opaque triangles, 1/100 of N64 pixel. 0 - off.
 		u32 enableCustomSettings;
 		u32 enableShadersStorage;
 		u32 enableLegacyBlending;

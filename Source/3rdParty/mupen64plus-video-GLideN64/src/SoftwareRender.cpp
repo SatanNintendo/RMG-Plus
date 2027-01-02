@@ -8,6 +8,7 @@
 #include "SoftwareRender.h"
 #include "DepthBuffer.h"
 #include "Config.h"
+#include "PolygonSeamFix.h"
 
 static
 bool calcScreenCoordinates(const SPVertex** _vsrc, vertexclip * _vclip, u32 _numVertex, bool & _clockwise)
@@ -352,6 +353,35 @@ f32 renderTriangles(const SPVertex * _pVertices, const u16 * _pElements, u32 _nu
 	return maxY;
 }
 
+// Only opaque anti-aliased surfaces are expanded: overlapping edges of
+// translucent, decal or cutout surfaces would be visible.
+static
+bool canFixPolygonSeams()
+{
+	return config.generalEmulation.polygonSeamFix != 0 &&
+		config.generalEmulation.enableCoverage == 0 &&
+		gDP.otherMode.cycleType <= G_CYC_2CYCLE &&
+		gDP.otherMode.AAEnable != 0 &&
+		gDP.otherMode.forceBlender == 0 &&
+		gDP.otherMode.cvgXAlpha == 0 &&
+		gDP.otherMode.depthMode <= ZMODE_INTER;
+}
+
+static
+void fixPolygonSeams(std::vector<SPVertex> & _vertices)
+{
+	// Must match uVScale and uVTrans of the triangle vertex shader.
+	const seamfix::Viewport viewport = {
+		gSP.viewport.vscale[0], -gSP.viewport.vscale[1],
+		gSP.viewport.vtrans[0], gSP.viewport.vtrans[1]
+	};
+	// Config value is in hundredths of a native pixel.
+	const f32 amount = static_cast<f32>(std::min(config.generalEmulation.polygonSeamFix, 100U)) * 0.01f;
+
+	for (size_t i = 0; i + 2 < _vertices.size(); i += 3)
+		seamfix::dilateTriangle(&_vertices[i], viewport, amount);
+}
+
 f32 renderAndDrawTriangles(const SPVertex *_pVertices,
 	const u16 *_pElements,
 	u32 _numElements,
@@ -460,6 +490,9 @@ f32 renderAndDrawTriangles(const SPVertex *_pVertices,
 
 	if (!vResult.empty()) {
 		vResult[0].HWLight = _pVertices[0].HWLight;
+		// Applied after the software depth render, which keeps exact geometry.
+		if (canFixPolygonSeams())
+			fixPolygonSeams(vResult);
 		graphics::Context::DrawTriangleParameters triParams;
 		triParams.mode = graphics::drawmode::TRIANGLES;
 		triParams.flatColors = _flatColors;
